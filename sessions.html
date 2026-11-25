@@ -157,6 +157,60 @@
         }
 
         /* -----------------------------
+           CYCLE METADATA & SORTING
+           Supports 1A-1-27 / 1B-1-27 / 2A-1-27 / 2B-1-27
+           as well as legacy A-1-26 / B-1-26 formats
+        ----------------------------- */
+        function parseCycleId(cycleId) {
+            const id = (cycleId || "").trim().toUpperCase();
+            // Matches e.g. 1A-1-27 or 2B-3-27
+            const matchNew = id.match(/^(\d+)([A-Z])-(\d+)-(\d+)$/);
+            if (matchNew) {
+                return {
+                    classNum: parseInt(matchNew[1], 10),
+                    track: matchNew[2],
+                    cycleNum: parseInt(matchNew[3], 10),
+                    yearNum: parseInt(matchNew[4], 10)
+                };
+            }
+            // Matches legacy e.g. A-1-26
+            const matchLegacy = id.match(/^([A-Z])-(\d+)-(\d+)$/);
+            if (matchLegacy) {
+                return {
+                    classNum: 1,
+                    track: matchLegacy[1],
+                    cycleNum: parseInt(matchLegacy[2], 10),
+                    yearNum: parseInt(matchLegacy[3], 10)
+                };
+            }
+            return { classNum: 99, track: id, cycleNum: 99, yearNum: 99 };
+        }
+
+        function sortCycles(cycles) {
+            return [...cycles].sort((a, b) => {
+                const pa = parseCycleId(a.cycleId);
+                const pb = parseCycleId(b.cycleId);
+                // Sort chronologically by cycle block (1, 2, 3), then Class (1 vs 2), then Track (A vs B)
+                if (pa.cycleNum !== pb.cycleNum) return pa.cycleNum - pb.cycleNum;
+                if (pa.classNum !== pb.classNum) return pa.classNum - pb.classNum;
+                return pa.track.localeCompare(pb.track);
+            });
+        }
+
+        function getClassScheduleBadge(cycleId) {
+            const parsed = parseCycleId(cycleId);
+            if (parsed.yearNum >= 27) {
+                if (parsed.classNum === 1) {
+                    return `<span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono">Class 1 • Mon/Tue</span>`;
+                }
+                if (parsed.classNum === 2) {
+                    return `<span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 font-mono">Class 2 • Wed/Fri</span>`;
+                }
+            }
+            return "";
+        }
+
+        /* -----------------------------
            CYCLE PROGRESS
         ----------------------------- */
         function calculateProgress(cycle) {
@@ -275,18 +329,23 @@
                     }
                 });
             });
+
+            // SORT CYCLES CLEANLY FOR RENDERING
+            const orderedCycles = sortCycles(cycleData);
            
-            // RENDER ONLY SELECTED YEAR (cycleData)
-            cycleData.forEach(cycle => {
+            // RENDER ONLY SELECTED YEAR (orderedCycles)
+            orderedCycles.forEach(cycle => {
                 const progressValue = calculateProgress(cycle);
                 const cycleStatus = getCycleStatus(cycle);
+                const classBadge = getClassScheduleBadge(cycle.cycleId);
                 let rows = '';
 
-                (cycle.vets || []).forEach(vet => {
+                (cycle.vets || []).forEach((vet, index) => {
                     const sessionCount = parseInt(vet.session) || 0;
                     const statusText = (vet.status || "").toLowerCase().trim();
                     const availabilityText = vet.availability || "";
                     const availability = availabilityText.toLowerCase().trim();
+                    const isAlternate = (cycle.cycleId.toUpperCase() === "1A-1-27" && index === 4);
 
                     let displayStatus = "Waiting";
                     
@@ -306,10 +365,14 @@
                         displayStatus = "Dropped";
                     }
 
+                    const altTag = isAlternate
+                        ? `<span class="ml-2 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono">Alternate</span>`
+                        : "";
+
                     rows += `
                         <tr class="border-b border-slate-800/50 hover:bg-slate-800/20 transition-colors">
                             <td class="py-3 px-4 text-slate-400 font-mono text-xs">${vet.seq || '-'}</td>
-                            <td class="py-3 px-4 font-semibold text-white vet-name-cell">${vet.name || ''}</td>
+                            <td class="py-3 px-4 font-semibold text-white vet-name-cell">${vet.name || ''}${altTag}</td>
                             <td class="py-3 px-4 text-slate-300 font-mono text-xs">${sessionCount} / 10</td>
                             <td class="py-3 px-4 text-amber-300 font-medium">${displayStatus}</td>
                             <td class="py-3 px-4 text-slate-400">${availabilityText}</td>
@@ -334,10 +397,11 @@
                 section.innerHTML = `
                     <div class="card-header p-6 cursor-pointer bg-slate-900/80 hover:bg-slate-800/50 transition-colors border-b border-slate-800/80" onclick="toggleAndSaveCard(this, '${cycle.cycleId}')">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <h2 class="m-0 text-amber-400 font-['Space_Grotesk'] font-bold text-lg flex items-center gap-2">
+                            <h2 class="m-0 text-amber-400 font-['Space_Grotesk'] font-bold text-lg flex flex-wrap items-center gap-2">
                                 <span class="card-toggle-arrow font-mono text-xs text-slate-400">▼</span>
                                 Cycle ${cycle.cycleId} 
                                 <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 font-normal">${cycleStatus}</span>
+                                ${classBadge}
                             </h2> 
 
                             <div class="cycle-timeline text-xs text-slate-400 font-mono">
@@ -419,6 +483,7 @@
 
                 if ((status === "Waiting" || status === "Deferred") && row.vetName) {
                     waitlist.push({
+                        seq: row.vetSeq || "-",
                         name: row.vetName,
                         availability: row.availability || "Waiting",
                         notes: status,
@@ -486,12 +551,12 @@
 
             waitlist.forEach(vet => {
                 waitBody.innerHTML += `
-                    <tr>
-                        <td>-</td>
-                        <td class="vet-name-cell" style="font-weight:bold;">${vet.name}</td>
-                        <td>${vet.session} / 10</td>
-                        <td>${vet.notes}</td>
-                        <td class="status-invited">${vet.availability}</td>
+                    <tr class="hover:bg-slate-800/20 transition-colors">
+                        <td class="py-3 text-slate-400 font-mono text-xs">${vet.seq}</td>
+                        <td class="py-3 font-semibold text-white vet-name-cell">${vet.name}</td>
+                        <td class="py-3 text-slate-300 font-mono text-xs">${vet.session} / 10</td>
+                        <td class="py-3 text-slate-400">${vet.notes}</td>
+                        <td class="py-3 text-amber-300 font-medium">${vet.availability}</td>
                     </tr>
                 `;
             });
