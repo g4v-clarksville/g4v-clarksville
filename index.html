@@ -199,29 +199,56 @@
                         </div>
                     </div>
                 
-                    <!-- Next Event Callout (Positioned into the open space without expanding header height) -->
-                    <div class="mt-4 lg:mt-0 lg:absolute lg:inset-x-0 lg:top-full lg:pt-4 z-10">
-                        <div class="p-4 rounded-2xl bg-slate-900/85 border border-amber-500/30 border-l-4 border-l-amber-400 backdrop-blur-md shadow-lg shadow-amber-500/10 space-y-1.5">
+                   <!-- Next Event Callout (Positioned into the open space without expanding header height) -->
+                    <div class="mt-4 lg:mt-0 lg:absolute lg:inset-x-0 lg:top-full lg:pt-4 z-20 pointer-events-auto">
+                        <div class="relative z-20 p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30 border-l-4 border-l-amber-400 backdrop-blur-md shadow-lg shadow-amber-500/10 space-y-2">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-extrabold tracking-wider uppercase border border-amber-500/40">
                                     Next Up
                                 </span>
-                                <span class="text-[11px] text-amber-300/90 font-semibold">Dec 12, 2026 • 09:30 AM</span>
+                                <span class="text-[11px] text-amber-300/90 font-semibold">Dec 12, 2026 • 09:30 – 11:00 AM</span>
                             </div>
-                            <div class="flex items-baseline justify-between gap-3">
+                    
+                            <div class="flex items-baseline justify-between gap-2">
                                 <h3 class="text-base font-bold font-['Space_Grotesk'] text-white truncate">
                                     Christmas Jam Session
                                 </h3>
-                                <a href="operations.html" class="text-[11px] font-bold text-amber-400 hover:text-amber-300 whitespace-nowrap shrink-0">
-                                    Full Event Details →
-                                </a>
+                                <button type="button" onclick="toggleNextEventSetlist()" class="relative z-30 pointer-events-auto text-[11px] font-bold text-amber-400 hover:text-amber-300 whitespace-nowrap shrink-0 cursor-pointer">
+                                    Set List ▾
+                                </button>
                             </div>
-                            <p class="text-slate-300 text-xs truncate">
-                                Tennessee Veterans Home • 09:30 – 11:00 AM
-                            </p>
+                    
+                            <div class="text-[11px] text-slate-300 leading-snug">
+                                <p class="font-semibold text-slate-200 truncate">Tennessee Veterans Home</p>
+                                <p class="text-slate-400 truncate">250 Arrowood Drive, Clarksville, TN 37042</p>
+                            </div>
+                    
+                            <!-- Expandable Set List -->
+                            <div id="nextEventSetlist" class="hidden pt-2 mt-1 border-t border-slate-800/80 text-[11px] text-slate-300 space-y-1">
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Christmas Jam Set List</div>
+                                <ol class="list-decimal list-inside space-y-0.5 text-slate-300">
+                                    <li>Deck the Halls</li>
+                                    <li>Joy to the World</li>
+                                    <li>Feliz Navidad</li>
+                                    <li>O Come All Ye Faithful</li>
+                                    <li>Silent Night</li>
+                                    <li>O Christmas Tree</li>
+                                    <li>We Wish You a Merry Christmas</li>
+                                    <li>Up on the Rooftop</li>
+                                    <li>Go Tell It on the Mountain</li>
+                                </ol>
+                            </div>
                         </div>
                     </div>
-                </div>
+                    
+                    <script>
+                        function toggleNextEventSetlist() {
+                            const panel = document.getElementById('nextEventSetlist');
+                            if (panel) {
+                                panel.classList.toggle('hidden');
+                            }
+                        }
+                    </script>
             </div>
         </div>
     </header>
