@@ -47,12 +47,44 @@
 
     <main class="max-w-7xl mx-auto px-6 py-16 space-y-16">
         
-        <!-- Milestone Archives Header & Card Grid Section -->
-        <div class="space-y-8">
-            <div class="max-w-2xl">
-                <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Visual Logs & History</span>
-                <h1 class="text-4xl lg:text-5xl font-extrabold font-['Space_Grotesk'] tracking-tight mt-2">Milestone Archives</h1>
-                <p class="text-slate-400 mt-2">Explore graduation ceremonies, corporate showcases, special community events, and potluck gatherings.</p>
+        <!-- Milestone Archives Header & Hero Feature -->
+        <div class="space-y-12">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Visual Logs & History</span>
+                    <h1 class="text-4xl lg:text-5xl font-extrabold font-['Space_Grotesk'] tracking-tight">Milestone Archives</h1>
+                    <p class="text-slate-400 leading-relaxed">Explore graduation ceremonies, corporate showcases, special community events, and potluck gatherings across Chapter #287.</p>
+                </div>
+
+                <!-- Previous Class Graduation Hero Card (Oct 9, 2026) -->
+                <div class="lg:col-span-6">
+                    <!-- Graduation Flash Announcement Card with Continuous Glowing Border -->
+                    <div class="relative p-[2px] rounded-3xl overflow-hidden shadow-2xl shadow-amber-500/20 animate-border-glow">
+                        <div class="relative z-10 bg-slate-900/95 backdrop-blur-xl p-6 rounded-[23px] space-y-5 border border-slate-800/80">
+                            
+                            <!-- Header & Badge -->
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-xs font-extrabold tracking-wider uppercase border border-amber-500/30">
+                                        Milestone Celebration
+                                    </span>
+                                    <span class="text-xs text-slate-400 font-medium">Oct 9, 2026</span>
+                                </div>
+                                <h3 class="text-xl font-bold font-['Space_Grotesk'] text-white">
+                                    Chapter #287 Graduation Ceremony
+                                </h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    Celebrating our latest veterans completing their acoustic therapy journey!
+                                </p>
+                            </div>
+                        
+                            <!-- OSD Graduation Image Preview -->
+                            <div onclick="openGalleryModal('grad-gallery')" class="cursor-pointer rounded-xl overflow-hidden border border-slate-700/50 bg-slate-950/40 relative group flex items-center justify-center p-2">
+                                <img src="images/grad-oct-10.jpg" alt="Chapter 287 Graduation at Operation Stand Down" class="w-full h-auto object-contain rounded-lg group-hover:scale-[1.02] transition-transform duration-500">
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Card Grid Layout (Cards + Grand Ole Opry feature card properly integrated) -->
@@ -64,7 +96,7 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent flex flex-col justify-end p-6">
                         <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Multiple Cohorts</span>
                         <h4 class="text-lg font-bold text-white mt-1">Graduation Ceremonies</h4>
-                        <p class="text-xs text-slate-300 mt-1">Aug, May & Feb milestones →</p>
+                        <p class="text-xs text-slate-300 mt-1">Oct, Aug, May & Feb milestones →</p>
                     </div>
                 </div>
 
@@ -150,11 +182,15 @@
                         <h3 class="text-2xl font-bold font-['Space_Grotesk'] text-white mt-1">Graduation Ceremonies</h3>
                     </div>
                     <div class="flex gap-2 flex-wrap border-b border-slate-800 pb-4">
-                        <button onclick="switchModalTab(event, 'modal-grad-aug')" class="px-4 py-2 rounded-xl bg-amber-500 text-black font-bold text-xs uppercase tracking-wider modal-tab-btn">August 2026</button>
+                        <button onclick="switchModalTab(event, 'modal-grad-oct')" class="px-4 py-2 rounded-xl bg-amber-500 text-black font-bold text-xs uppercase tracking-wider modal-tab-btn">October 2026</button>
+                        <button onclick="switchModalTab(event, 'modal-grad-aug')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs uppercase tracking-wider modal-tab-btn">August 2026</button>
                         <button onclick="switchModalTab(event, 'modal-grad-may')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs uppercase tracking-wider modal-tab-btn">May 2026</button>
                         <button onclick="switchModalTab(event, 'modal-grad-feb')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs uppercase tracking-wider modal-tab-btn">February 2026</button>
                     </div>
-                    <div id="modal-grad-aug" class="modal-tab-pane grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div id="modal-grad-oct" class="modal-tab-pane grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <img src="images/grad-oct-10.jpg" class="rounded-xl object-cover h-40 w-full border border-slate-800" alt="Oct 9, 2026 Graduation">
+                    </div>
+                    <div id="modal-grad-aug" class="modal-tab-pane grid grid-cols-2 md:grid-cols-4 gap-4" style="display:none;">
                         <img src="images/photo1.jpg" class="rounded-xl object-cover h-40 w-full border border-slate-800" alt="Graduation">
                         <img src="images/photo2.jpg" class="rounded-xl object-cover h-40 w-full border border-slate-800" alt="Graduation">
                         <img src="images/photo3.jpg" class="rounded-xl object-cover h-40 w-full border border-slate-800" alt="Graduation">
