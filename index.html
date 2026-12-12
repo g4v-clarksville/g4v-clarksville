@@ -247,50 +247,147 @@
         </div>
     </header>
     
-    <!-- Main Content Section -->
-    <main class="relative z-10 max-w-7xl mx-auto px-6 pt-4 pb-24 space-y-24">
+                <!-- Main Content Section -->
+                <main class="relative z-10 max-w-7xl mx-auto px-6 pt-4 pb-24 space-y-24">
 
-        <!-- Songbook Engine -->
-        <section id="songbook" class="space-y-8">
-            <div class="max-w-2xl">
-                <h2 class="text-3xl lg:text-4xl font-extrabold font-['Space_Grotesk'] tracking-tight">Chapter Song Library</h2>
-                <p class="text-slate-400 mt-2">Interactive access to the complete chord-strummin' master catalog (v344). Search instantly across artists, genres, and titles.</p>
-            </div>
-
-            <div class="p-8 rounded-3xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-2xl shadow-2xl space-y-6">
-                <div class="relative">
-                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    <input type="text" id="liveSongSearch" placeholder="Search 900+ songs (e.g., Beatles, Daniel Powter, Johnny Cash, Ed Sheeran)..." class="w-full bg-slate-950/80 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition-colors font-medium">
-                </div>
-
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="songGrid">
-                    <div class="p-5 rounded-2xl bg-slate-950/50 border border-slate-800/60 hover:border-amber-500/40 transition-all flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400">v344 New</span>
-                            <h4 class="font-bold text-white mt-3 text-lg">Bad Day</h4>
-                            <p class="text-sm text-slate-400">Daniel Powter</p>
-                        </div>
-                        <span class="text-xs text-slate-500 mt-4 flex items-center gap-1 font-mono">Chord-Strum Chart Ready</span>
+               <!-- Songbook Engine -->
+                <section id="songbook" class="space-y-8">
+                    <div class="max-w-2xl">
+                        <h2 class="text-3xl lg:text-4xl font-extrabold font-['Space_Grotesk'] tracking-tight">Chapter Song Library</h2>
+                        <p class="text-slate-400 mt-2">Interactive access to the complete chord-strummin' master catalog (v344). Search instantly across artists, genres, and titles.</p>
                     </div>
-                    <div class="p-5 rounded-2xl bg-slate-950/50 border border-slate-800/60 hover:border-amber-500/40 transition-all flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400">Classic</span>
-                            <h4 class="font-bold text-white mt-3 text-lg">In My Life</h4>
-                            <p class="text-sm text-slate-400">The Beatles</p>
+                
+                    <div class="p-8 rounded-3xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-2xl shadow-2xl space-y-6">
+                        <div class="relative">
+                            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <input type="text" id="liveSongSearch" placeholder="Search 900+ songs (e.g., Beatles, Daniel Powter, Johnny Cash, Ed Sheeran)..." class="w-full bg-slate-950/80 border border-slate-800 rounded-2xl pl-12 pr-4 py-4 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition-colors font-medium">
                         </div>
-                        <span class="text-xs text-slate-500 mt-4 flex items-center gap-1 font-mono">Chord-Strum Chart Ready</span>
-                    </div>
-                    <div class="p-5 rounded-2xl bg-slate-950/50 border border-slate-800/60 hover:border-amber-500/40 transition-all flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400">v344 New</span>
-                            <h4 class="font-bold text-white mt-3 text-lg">Mona Lisas and Mad Hatters</h4>
-                            <p class="text-sm text-slate-400">Elton John</p>
+                
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="songGrid">
+                            <div class="p-5 rounded-2xl bg-slate-950/50 border border-slate-800/60 hover:border-amber-500/40 transition-all flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400">v344 New</span>
+                                    <h4 class="font-bold text-white mt-3 text-lg">Bad Day</h4>
+                                    <p class="text-sm text-slate-400">Daniel Powter</p>
+                                </div>
+                                <span class="text-xs text-slate-500 mt-4 flex items-center gap-1 font-mono">Chord-Strum Chart Ready</span>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-950/50 border border-slate-800/60 hover:border-amber-500/40 transition-all flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400">Classic</span>
+                                    <h4 class="font-bold text-white mt-3 text-lg">In My Life</h4>
+                                    <p class="text-sm text-slate-400">The Beatles</p>
+                                </div>
+                                <span class="text-xs text-slate-500 mt-4 flex items-center gap-1 font-mono">Chord-Strum Chart Ready</span>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-slate-950/50 border border-slate-800/60 hover:border-amber-500/40 transition-all flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400">v344 New</span>
+                                    <h4 class="font-bold text-white mt-3 text-lg">Mona Lisas and Mad Hatters</h4>
+                                    <p class="text-sm text-slate-400">Elton John</p>
+                                </div>
+                                <span class="text-xs text-slate-500 mt-4 flex items-center gap-1 font-mono">Chord-Strum Chart Ready</span>
+                            </div>
                         </div>
-                        <span class="text-xs text-slate-500 mt-4 flex items-center gap-1 font-mono">Chord-Strum Chart Ready</span>
                     </div>
-                </div>
-            </div>
-        </section>
+                </section>
+                
+                <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const searchInput = document.getElementById('liveSongSearch');
+                    const songGrid = document.getElementById('songGrid');
+                    if (!searchInput || !songGrid) return;
+                
+                    const initialSnippetHTML = songGrid.innerHTML;
+                    let songs = [];
+                    let loaded = false;
+                    let loadPromise = null;
+                    let searchSeq = 0;
+                
+                    async function ensureSongsLoaded() {
+                        if (loaded) return;
+                        if (!loadPromise) {
+                            loadPromise = (async () => {
+                                try {
+                                    const response = await fetch('./songs.json');
+                                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                                    const data = await response.json();
+                                    songs = Array.isArray(data) ? data : (data.songs || []);
+                                    loaded = true;
+                                } catch (err) {
+                                    console.error('Error loading songs.json:', err);
+                                } finally {
+                                    loadPromise = null;
+                                }
+                            })();
+                        }
+                        await loadPromise;
+                    }
+                
+                    function escapeHtml(str) {
+                        return String(str ?? '')
+                            .replace(/&/g, '&')
+                            .replace(/</g, '<')
+                            .replace(/>/g, '>')
+                            .replace(/"/g, '"');
+                    }
+                
+                    function buildSongCard(song) {
+                        const title = song.title || song.Title || song.name || 'Untitled';
+                        const artist = song.artist || song.Artist || '';
+                        const badge = song.tag || song.badge || song.genre || 'Catalog';
+                        const isAmber = /v344|new/i.test(String(badge));
+                        const badgeStyle = isAmber
+                            ? 'bg-amber-500/10 text-amber-400'
+                            : 'bg-blue-500/10 text-blue-400';
+                
+                        return `
+                            <div class="p-5 rounded-2xl bg-slate-950/50 border border-slate-800/60 hover:border-amber-500/40 transition-all flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md ${badgeStyle}">${escapeHtml(badge)}</span>
+                                    <h4 class="font-bold text-white mt-3 text-lg">${escapeHtml(title)}</h4>
+                                    <p class="text-sm text-slate-400">${escapeHtml(artist)}</p>
+                                </div>
+                                <span class="text-xs text-slate-500 mt-4 flex items-center gap-1 font-mono">Chord-Strum Chart Ready</span>
+                            </div>
+                        `;
+                    }
+                
+                    searchInput.addEventListener('focus', ensureSongsLoaded, { once: true });
+                
+                    searchInput.addEventListener('input', async (e) => {
+                        const currentSeq = ++searchSeq;
+                        const rawQuery = e.target.value.trim();
+                        const query = rawQuery.toLowerCase();
+                
+                        if (!query) {
+                            songGrid.innerHTML = initialSnippetHTML;
+                            return;
+                        }
+                
+                        await ensureSongsLoaded();
+                        if (currentSeq !== searchSeq) return;
+                
+                        const matches = songs.filter((song) =>
+                            Object.values(song)
+                                .filter((v) => typeof v === 'string' || typeof v === 'number')
+                                .join(' ')
+                                .toLowerCase()
+                                .includes(query)
+                        );
+                
+                        if (currentSeq !== searchSeq) return;
+                
+                        if (!matches.length) {
+                            songGrid.innerHTML = `<p class="text-slate-400 col-span-full text-center py-8">No matching songs found for "${escapeHtml(rawQuery)}".</p>`;
+                            return;
+                        }
+                
+                        songGrid.innerHTML = matches.slice(0, 60).map(buildSongCard).join('');
+                    });
+                });
+                </script>
+         
 
         <!-- Chapter Operations & Special Events Grid -->
         <section id="events" class="space-y-8">
