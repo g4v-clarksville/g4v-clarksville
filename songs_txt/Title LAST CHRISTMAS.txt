@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-Title: Last Christmas
+Title Last Christmas
 Artist: Wham!
 Key: D
 Capo: 2
@@ -117,7 +117,7 @@ Em
      A                                               D 
 I'll give it to someone; I'll give it to someone ... special
 =======
-Title: Last Christmas
+Title Last Christmas
 Artist: Wham!
 Key: D
 Capo: 2
